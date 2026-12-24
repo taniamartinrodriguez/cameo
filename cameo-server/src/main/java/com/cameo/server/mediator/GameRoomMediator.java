@@ -14,8 +14,12 @@ public interface GameRoomMediator {
     /** Asocia el canal de salida de un jugador ya unido a la sala. */
     void registerListener(String playerId, RoomEventListener listener);
 
-    /** MATCH: registra el voto sin revelarlo; emite MATCH_FOUND si todos votan YES a la misma película. */
-    void submitVote(String playerId, long movieId, VoteType vote);
+    /**
+     * MATCH: registra el voto sin revelarlo; emite MATCH_FOUND si todos votan YES a la misma película.
+     *
+     * @return true si este voto completó el match
+     */
+    boolean submitVote(String playerId, long movieId, VoteType vote);
 
     /** Envía una pista/chat a todos los jugadores. */
     void broadcastClue(String playerId, String text);

@@ -1,5 +1,5 @@
 {
-  "id": 603, "title": "Matrix", "runtime": 136,
+  "id": 603, "title": "Matrix", "runtime": 136, "release_date": "1999-03-30",
   "overview": "Un hacker descubre la verdad.", "vote_average": 8.2,
   "genres": [{"id": 28, "name": "Acción"}, {"id": 878, "name": "Ciencia ficción"}]
 }

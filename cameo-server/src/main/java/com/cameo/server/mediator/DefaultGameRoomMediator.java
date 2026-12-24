@@ -44,7 +44,7 @@ public class DefaultGameRoomMediator implements GameRoomMediator {
             throw new IllegalStateException("Jugador ya en la sala: " + player.id());
         }
         broadcast(new ServerMessage(ServerMessageType.PLAYER_JOINED,
-                Map.of("playerId", player.id(), "nickname", player.nickname())));
+                Map.of("nickname", player.nickname())));
     }
 
     @Override
@@ -65,19 +65,20 @@ public class DefaultGameRoomMediator implements GameRoomMediator {
     }
 
     @Override
-    public synchronized void submitVote(String playerId, long movieId, VoteType vote) {
+    public synchronized boolean submitVote(String playerId, long movieId, VoteType vote) {
         if (mode != GameModeType.MATCH) {
             throw new IllegalStateException("Votar solo está permitido en modo MATCH");
         }
         requirePlayer(playerId);
         votes.computeIfAbsent(movieId, k -> new HashMap<>()).put(playerId, vote);
-        checkMatch(movieId);
+        return checkMatch(movieId);
     }
 
-    private void checkMatch(long movieId) {
+    /** @return true si en esta comprobación se acaba de producir el match de la película. */
+    private boolean checkMatch(long movieId) {
         Map<String, VoteType> movieVotes = votes.get(movieId);
         if (movieVotes == null || players.isEmpty() || matchedMovies.contains(movieId)) {
-            return;
+            return false;
         }
         boolean allYes = players.keySet().stream()
                 .allMatch(id -> movieVotes.get(id) == VoteType.YES);
@@ -85,6 +86,7 @@ public class DefaultGameRoomMediator implements GameRoomMediator {
             matchedMovies.add(movieId);
             broadcast(new ServerMessage(ServerMessageType.MATCH_FOUND, Map.of("movieId", movieId)));
         }
+        return allYes;
     }
 
     @Override

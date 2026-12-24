@@ -1,9 +1,9 @@
 package com.cameo.server.factory;
 
 import com.cameo.common.model.Movie;
-import java.util.List;
 
-/** Producto abstracto: elige la película de una ronda a partir de un pool. */
+/** Producto abstracto: elige la película de una ronda consultando su {@code MovieRepository}. */
 public interface RoundGenerator {
-    Movie nextMovie(List<Movie> pool);
+    /** @throws IllegalStateException si no hay ninguna película elegible. */
+    Movie nextMovie();
 }

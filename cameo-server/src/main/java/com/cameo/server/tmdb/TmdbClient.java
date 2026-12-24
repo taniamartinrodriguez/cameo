@@ -163,7 +163,19 @@ public class TmdbClient implements MovieRepository {
         }
         return new Movie(n.get("id").asLong(), n.path("title").asText(""), parseGenres(n),
                 n.path("vote_average").asDouble(0), n.path("runtime").asInt(0),
-                n.path("overview").asText(""));
+                n.path("overview").asText(""), parseYear(n.path("release_date").asText("")));
+    }
+
+    /** "1999-03-30" → 1999; vacío o mal formado → 0. */
+    private static int parseYear(String releaseDate) {
+        if (releaseDate.length() < 4) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(releaseDate.substring(0, 4));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private List<String> parseGenres(JsonNode n) {

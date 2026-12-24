@@ -2,7 +2,14 @@ package com.cameo.server.factory;
 
 import com.cameo.common.model.Movie;
 
-/** Producto abstracto: pista asociada a una película. */
+/** Producto abstracto: pistas por niveles (1 = la menos reveladora). */
 public interface HintProvider {
-    String hintFor(Movie movie);
+    int maxLevel();
+
+    /** @throws IllegalArgumentException si el nivel no está en 1..maxLevel(). */
+    String hintFor(Movie movie, int level);
+
+    default String hintFor(Movie movie) {
+        return hintFor(movie, 1);
+    }
 }

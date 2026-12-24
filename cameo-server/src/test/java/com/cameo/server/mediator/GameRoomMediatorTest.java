@@ -105,6 +105,23 @@ class GameRoomMediatorTest {
     }
 
     @Test
+    void submitVoteReturnsTrueOnlyForTheVoteThatCompletesTheMatch() {
+        DefaultGameRoomMediator m = room(GameModeType.MATCH, 2);
+        assertFalse(m.submitVote("p0", 42, VoteType.YES));
+        assertTrue(m.submitVote("p1", 42, VoteType.YES));
+        assertFalse(m.submitVote("p1", 42, VoteType.YES)); // match ya notificado
+    }
+
+    @Test
+    void playerJoinedNeverExposesPlayerIds() {
+        DefaultGameRoomMediator m = room(GameModeType.MATCH, 1);
+        m.joinRoom(new Player("secret-id", "Late"));
+        assertEquals(1, inboxes.get(0).count(ServerMessageType.PLAYER_JOINED));
+        assertFalse(inboxes.get(0).messages.toString().contains("secret-id"));
+        assertTrue(inboxes.get(0).messages.toString().contains("Late"));
+    }
+
+    @Test
     void votingOutsideMatchModeIsRejected() {
         DefaultGameRoomMediator m = room(GameModeType.IMPOSTOR, 2);
         assertThrows(IllegalStateException.class, () -> m.submitVote("p0", 1, VoteType.YES));

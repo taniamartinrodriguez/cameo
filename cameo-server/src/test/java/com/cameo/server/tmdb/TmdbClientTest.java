@@ -41,6 +41,7 @@ class TmdbClientTest {
         assertEquals(8.2, matrix.rating());
         assertEquals(List.of("Acción", "Ciencia ficción"), matrix.genres());
         assertEquals(0, matrix.runtimeMinutes()); // los listados no traen runtime
+        assertEquals(1999, matrix.releaseYear());
         assertEquals(List.of("Drama"), movies.get(1).genres()); // id desconocido ignorado
     }
 
@@ -49,8 +50,17 @@ class TmdbClientTest {
         http.respond(200, fixture("movie-603.json"));
         Movie m = client.fetchMovieById(603).orElseThrow();
         assertEquals(136, m.runtimeMinutes());
+        assertEquals(1999, m.releaseYear());
         assertEquals(List.of("Acción", "Ciencia ficción"), m.genres());
         assertEquals("Un hacker descubre la verdad.", m.overview());
+    }
+
+    @Test
+    void missingOrMalformedReleaseDateYieldsZero() {
+        http.respond(200, "{\"results\":[{\"id\":1,\"title\":\"A\"},"
+                + "{\"id\":2,\"title\":\"B\",\"release_date\":\"\"},"
+                + "{\"id\":3,\"title\":\"C\",\"release_date\":\"abcd-01-01\"}]}");
+        client.fetchPopularMovies(1).forEach(m -> assertEquals(0, m.releaseYear()));
     }
 
     @Test
