@@ -1,5 +1,6 @@
 package com.cameo.server.api;
 
+import com.cameo.common.dto.ClueRequest;
 import com.cameo.common.dto.CreateRoomRequest;
 import com.cameo.common.dto.CreateRoomResponse;
 import com.cameo.common.dto.ErrorResponse;
@@ -49,6 +50,7 @@ import java.util.concurrent.Executors;
 public class CameoHttpServer {
     private static final System.Logger LOG = System.getLogger(CameoHttpServer.class.getName());
     private static final int MAX_BODY_BYTES = 64 * 1024;
+    private static final int MAX_CLUE_CHARS = 280;
     private static final ObjectMapper MAPPER = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
@@ -148,6 +150,7 @@ public class CameoHttpServer {
                         case "join" -> { requireMethod(ex, "POST"); return join(ex, code); }
                         case "leave" -> { requireMethod(ex, "POST"); return leave(ex, code); }
                         case "vote" -> { requireMethod(ex, "POST"); return vote(ex, code); }
+                        case "clue" -> { requireMethod(ex, "POST"); return clue(ex, code); }
                         case "start" -> { requireMethod(ex, "POST"); return start(ex, code); }
                         case "messages" -> { requireMethod(ex, "GET"); return messages(ex, code); }
                         default -> { }
@@ -212,6 +215,19 @@ public class CameoHttpServer {
 
         boolean match = mediator.submitVote(req.playerId(), req.movieId(), req.voteType());
         return ok(new VoteResponse(match, match ? req.movieId() : null));
+    }
+
+    private Object[] clue(HttpExchange ex, String code) throws IOException {
+        GameRoomMediator mediator = rooms.getMediator(code);
+        ClueRequest req = readBody(ex, ClueRequest.class);
+        requireText(req.playerId(), "playerId");
+        requireText(req.text(), "text");
+        if (req.text().length() > MAX_CLUE_CHARS) {
+            throw new ApiException(400, "La pista supera los " + MAX_CLUE_CHARS + " caracteres");
+        }
+        requireMember(mediator, req.playerId());
+        mediator.broadcastClue(req.playerId(), req.text().strip());
+        return ok(Map.of("sent", true));
     }
 
     private Object[] start(HttpExchange ex, String code) throws IOException {

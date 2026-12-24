@@ -196,6 +196,49 @@ class CameoHttpServerTest {
         assertEquals(404, join(code, "p2", "Leo").statusCode());
     }
 
+    // ---------- pistas y salidas ----------
+    private static String clueBody(String id, String text) {
+        return "{\"playerId\":\"" + id + "\",\"text\":\"" + text + "\"}";
+    }
+
+    @Test
+    void clueReachesEveryPlayerWithNicknameButNoIds() throws Exception {
+        String code = createRoom("IMPOSTOR");
+        join(code, "secret-a", "Ana");
+        join(code, "secret-b", "Leo");
+        HttpResponse<String> r = post("/api/rooms/" + code + "/clue", clueBody("secret-a", "Sale una nave"));
+        assertEquals(200, r.statusCode());
+        for (String id : new String[] {"secret-a", "secret-b"}) {
+            String inbox = messages(code, id).toString();
+            assertTrue(inbox.contains("CLUE") && inbox.contains("Sale una nave") && inbox.contains("Ana"), inbox);
+            assertFalse(inbox.contains("secret-"));
+        }
+    }
+
+    @Test
+    void clueValidation() throws Exception {
+        String code = createRoom("IMPOSTOR");
+        join(code, "p1", "Ana");
+        assertEquals(404, post("/api/rooms/ZZZZ/clue", clueBody("p1", "x")).statusCode());
+        assertEquals(400, post("/api/rooms/" + code + "/clue", clueBody("p1", "  ")).statusCode());
+        assertEquals(400, post("/api/rooms/" + code + "/clue", "{\"playerId\":\"p1\"}").statusCode());
+        assertEquals(400, post("/api/rooms/" + code + "/clue", clueBody("ghost", "hola")).statusCode());
+        assertEquals(400, post("/api/rooms/" + code + "/clue", clueBody("p1", "a".repeat(281))).statusCode());
+        assertEquals(200, post("/api/rooms/" + code + "/clue", clueBody("p1", "a".repeat(280))).statusCode());
+        assertEquals(405, get("/api/rooms/" + code + "/clue").statusCode());
+    }
+
+    @Test
+    void leavingNotifiesOthersWithPlayerLeftWithoutIds() throws Exception {
+        String code = createRoom("MATCH");
+        join(code, "secret-a", "Ana");
+        join(code, "secret-b", "Leo");
+        post("/api/rooms/" + code + "/leave", "{\"playerId\":\"secret-b\"}");
+        String inbox = messages(code, "secret-a").toString();
+        assertTrue(inbox.contains("PLAYER_LEFT") && inbox.contains("Leo"), inbox);
+        assertFalse(inbox.contains("secret-"));
+    }
+
     // ---------- películas ----------
     @Test
     void popularReturnsValidMovieJson() throws Exception {

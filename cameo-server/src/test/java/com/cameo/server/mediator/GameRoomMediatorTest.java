@@ -122,6 +122,25 @@ class GameRoomMediatorTest {
     }
 
     @Test
+    void playerLeftNotifiesRemainingPlayersWithNicknameOnly() {
+        DefaultGameRoomMediator m = room(GameModeType.MATCH, 3);
+        m.leaveRoom("p1");
+        assertEquals(1, inboxes.get(0).count(ServerMessageType.PLAYER_LEFT));
+        assertEquals(1, inboxes.get(2).count(ServerMessageType.PLAYER_LEFT));
+        assertEquals(0, inboxes.get(1).count(ServerMessageType.PLAYER_LEFT)); // el que sale no recibe
+        ServerMessage left = inboxes.get(0).messages.stream()
+                .filter(x -> x.type() == ServerMessageType.PLAYER_LEFT).findFirst().orElseThrow();
+        assertEquals(java.util.Map.of("nickname", "Nick1"), left.payload());
+    }
+
+    @Test
+    void leavingUnknownPlayerNotifiesNobody() {
+        DefaultGameRoomMediator m = room(GameModeType.MATCH, 2);
+        m.leaveRoom("ghost");
+        inboxes.forEach(i -> assertEquals(0, i.count(ServerMessageType.PLAYER_LEFT)));
+    }
+
+    @Test
     void votingOutsideMatchModeIsRejected() {
         DefaultGameRoomMediator m = room(GameModeType.IMPOSTOR, 2);
         assertThrows(IllegalStateException.class, () -> m.submitVote("p0", 1, VoteType.YES));

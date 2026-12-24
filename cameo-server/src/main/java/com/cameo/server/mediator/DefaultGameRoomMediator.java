@@ -49,11 +49,13 @@ public class DefaultGameRoomMediator implements GameRoomMediator {
 
     @Override
     public synchronized void leaveRoom(String playerId) {
-        if (players.remove(playerId) == null) {
+        Player left = players.remove(playerId);
+        if (left == null) {
             return;
         }
         listeners.remove(playerId);
         votes.values().forEach(v -> v.remove(playerId));
+        broadcast(new ServerMessage(ServerMessageType.PLAYER_LEFT, Map.of("nickname", left.nickname())));
         // Los que quedan pueden haber completado un match.
         new ArrayList<>(votes.keySet()).forEach(this::checkMatch);
     }
