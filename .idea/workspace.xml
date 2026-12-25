@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="220bd941-95fa-401e-a940-33f26df1e929" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/MainApp.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/net/ApiClientException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/net/CameoApiClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/net/RoomPoller.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/state/RoomState.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/Async.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/CinephilePanel.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/ImpostorPanel.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/LobbyView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/MatchPanel.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/ModeNames.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/ModePanel.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/MovieCard.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/Navigator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/java/com/cameo/client/ui/RoomView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/main/resources/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/test/java/com/cameo/client/net/CameoApiClientTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/test/java/com/cameo/client/net/FakeServer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/test/java/com/cameo/client/net/RoomPollerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-client/src/test/java/com/cameo/client/state/RoomStateTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/ClueRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/CreateRoomRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/CreateRoomResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/ErrorResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/JoinRoomRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/LeaveRoomRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/RoomResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/StartRoundRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/StartRoundResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/VoteRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/dto/VoteResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/Actor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/GameModeType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/Movie.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/Player.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/PlayerRole.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/Room.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/model/VoteType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/protocol/ClientMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/protocol/ClientMessageType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/protocol/ServerMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/main/java/com/cameo/common/protocol/ServerMessageType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/test/java/com/cameo/common/DtoSerializationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-common/src/test/java/com/cameo/common/ProtocolSerializationTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/ServerMain.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/api/ApiException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/api/CameoHttpServer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/api/PlayerMailbox.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/BaseMovieFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/BaseOverviewHint.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/GenreFilterDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/HintText.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/HintTextDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MaskNumbersHintDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MaskTitleHintDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MaxDurationFilterDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MinRatingFilterDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MovieFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/MovieFilterDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/decorator/TruncateHintDecorator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/CinephileModeFactory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/CinephileRoundGenerator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/GameModeFactories.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/GameModeFactory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/HintProvider.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/ImpostorModeFactory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/IntruderChallenge.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/MatchModeFactory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/MatchRoundGenerator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/RandomPopularRoundGenerator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/RoundGenerator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/factory/ScoringRule.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/mediator/DefaultGameRoomMediator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/mediator/GameRoomMediator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/mediator/RoomEventListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/service/RoomManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/service/RoomNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/tmdb/DemoMovieRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/tmdb/MovieRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/tmdb/TmdbApiException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/tmdb/TmdbCache.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/main/java/com/cameo/server/tmdb/TmdbClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/ServerMainTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/api/CameoHttpServerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/decorator/HintTextDecoratorTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/decorator/MovieFilterDecoratorTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/factory/CinephileModeTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/factory/GameModeFactoryTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/factory/ImpostorModeTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/factory/MatchModeTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/mediator/GameRoomMediatorTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/service/RoomManagerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/support/StubMovieRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/tmdb/DemoMovieRepositoryTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/tmdb/StubHttpClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/tmdb/TmdbCacheTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/java/com/cameo/server/tmdb/TmdbClientTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/resources/tmdb/credits-603.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/resources/tmdb/movie-603.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/resources/tmdb/popular.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cameo-server/src/test/resources/tmdb/search.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/specs/01-arquitectura-salas.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/specs/02-tmdb-api-y-filtros.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/specs/03-modos-juego-y-servidor.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/specs/04-ui-javafx.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "taniamartinrodriguez"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/taniamartinrodriguez/cameo.git",
+    "accountId": "e31a012f-6efe-4a31-b5dd-39b4dd7e89cf"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.3630210920865955" />
+      <entry key="MS500" value="3.5261547663275397" />
+      <entry key="S2" value="5.17403720027205" />
+      <entry key="S5" value="5.647899423762526" />
+      <entry key="S10" value="5.820092332464733" />
+      <entry key="S30" value="5.939150183604669" />
+      <entry key="S60" value="5.969463520317236" />
+      <entry key="M2" value="5.984703753660021" />
+      <entry key="M5" value="5.993874765303604" />
+      <entry key="M10" value="5.996936258739314" />
+      <entry key="M15" value="5.99795725597749" />
+      <entry key="M30" value="5.998978503041781" />
+      <entry key="H1" value="5.999489220279911" />
+      <entry key="H2" value="5.999744602329181" />
+      <entry key="H4" value="5.99987229921183" />
+      <entry key="D1" value="5.999978716264083" />
+      <entry key="W1" value="5.999996959459656" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2931389048675894" />
+      <entry key="MS500" value="3.469494346301385" />
+      <entry key="S2" value="5.1474473060765575" />
+      <entry key="S5" value="5.635672196508319" />
+      <entry key="S10" value="5.813682338874755" />
+      <entry key="S30" value="5.93694450091967" />
+      <entry key="S60" value="5.968351847346035" />
+      <entry key="M2" value="5.9841456936659325" />
+      <entry key="M5" value="5.993651005655305" />
+      <entry key="M10" value="5.996824289472181" />
+      <entry key="M15" value="5.99788258991073" />
+      <entry key="M30" value="5.9989411600609515" />
+      <entry key="H1" value="5.9994705463020495" />
+      <entry key="H2" value="5.999735264718315" />
+      <entry key="H4" value="5.999867630250903" />
+      <entry key="D1" value="5.999977938082332" />
+      <entry key="W1" value="5.999996848290306" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NtePl7KpYjfT63brpp3VfjaRYK" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a9fadf26ba24-intellij.indexing.shared.core-IU-262.13339.17" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.13339.17" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="220bd941-95fa-401e-a940-33f26df1e929" name="Changes" comment="" />
+      <created>1798070769209</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798070769209</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
